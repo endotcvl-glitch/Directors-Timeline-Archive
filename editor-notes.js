@@ -70,6 +70,18 @@ const editorNotes = [
         },
         heading: "この監督のこの一本",
         excerpt: "『ターミネーター』は、限られた条件の中で想像力を形にし、映画史に残る世界を作り上げた作品です。以降続いていくジェームズ・キャメロンの技術への執念のスタートとも言える一本として、この映画を選びました。"
+    },
+    {
+        slug: "david-robert-mitchell",
+        director: "David Robert Mitchell",
+        directorJa: "デヴィッド・ロバート・ミッチェル",
+        featuredFilm: {
+            title: "It Follows",
+            titleJa: "イット・フォローズ",
+            year: 2014
+        },
+        heading: "この監督のこの一本",
+        excerpt: "『イット・フォローズ』では、災いのルールがわかるにつれて、登場人物の背後や道の奥にまで目を凝らしてしまいます。見慣れた風景の見え方まで変える、ミッチェルの演出に触れる一本です。"
     }
 ];
 
