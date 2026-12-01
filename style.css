@@ -1509,11 +1509,13 @@ body.index-page .footer-nav {
 
     body.index-page .theme-list {
         grid-template-columns: 1fr;
+        grid-auto-rows: auto;
         justify-items: center;
         gap: 16px;
     }
 
     body.index-page .theme-item {
+        grid-template-rows: auto auto auto auto;
         width: min(100%, 540px);
         height: auto;
         min-height: 0;
