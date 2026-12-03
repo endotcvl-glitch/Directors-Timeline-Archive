@@ -1800,6 +1800,23 @@ header {
     padding-bottom: 4rem;
 }
 
+[data-timeline-view][hidden] {
+    display: none;
+}
+
+.timeline-guide {
+    width: min(100%, 1100px);
+    margin: 0 auto;
+    padding: 130px clamp(1rem, 5vw, 4rem) 68px;
+}
+
+.timeline-guide .page-hero > p {
+    color: var(--secondary-text);
+    font-family: var(--font-interface);
+    font-size: var(--text-body-m);
+    line-height: var(--text-line-height);
+}
+
 .timeline-container {
     width: min(100%, 1400px);
     max-width: 1400px;

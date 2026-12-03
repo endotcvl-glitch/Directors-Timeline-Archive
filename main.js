@@ -1290,6 +1290,7 @@ function getUrlParams() {
         d1,
         d2: d2 === d1 ? null : d2,
         rawD1,
+        showGuide: !params.has('d1') && !params.has('d2'),
         invalid: invalidD1 || invalidD2
     };
 }
@@ -1318,7 +1319,7 @@ function setCanonicalUrl(url) {
 }
 
 function setTimelineSeo(params) {
-    const { d1, d2, rawD1, invalid } = params;
+    const { d1, d2, rawD1, invalid, showGuide } = params;
     const d1Info = directorsInfo[d1];
     const d2Info = d2 ? directorsInfo[d2] : null;
     const hasExplicitDirector = rawD1 !== null && !invalid;
@@ -1335,7 +1336,10 @@ function setTimelineSeo(params) {
     let heading = '映画監督の作品年表';
     let canonicalUrl = TIMELINE_URL;
 
-    if (hasExplicitDirector && d2Info) {
+    if (showGuide) {
+        title = '映画監督の作品年表を探す | Directors Timeline Archive';
+        description = '監督一覧から映画監督を選び、作品を公開年順にたどれます。2人選ぶと同じ時間軸で作品年表を比較できます。';
+    } else if (hasExplicitDirector && d2Info) {
         title = `${d1Info.nameJa}と${d2Info.nameJa}の監督作品年表比較 | Directors Timeline Archive`;
         description = `${d1Info.nameJa}と${d2Info.nameJa}の監督作品を公開年順に比較。同じ年代軸で作品公開時期とキャリアの重なりを確認できます。`;
         heading = `${d1Info.nameJa}と${d2Info.nameJa}の監督作品年表比較`;
@@ -1371,7 +1375,7 @@ function setTimelineSeo(params) {
 
     const canonicalPath = canonicalUrl.replace(SITE_URL, '');
     const currentPath = `${window.location.pathname.split('/').pop() || 'timeline.html'}${window.location.search}`;
-    if (!invalid && currentPath !== canonicalPath) {
+    if (!showGuide && !invalid && currentPath !== canonicalPath) {
         window.history.replaceState(null, '', canonicalPath);
     }
 
@@ -1667,11 +1671,9 @@ const timelineIntroductions = {
     spielberg: '『ジョーズ』『E.T.』を経て、1993年には『ジュラシック・パーク』と『シンドラーのリスト』を発表。スピルバーグの監督作品を公開年順にたどれます。'
 };
 
-function renderTimeline() {
-    const params = getUrlParams();
+function renderTimeline(params) {
     const { d1, d2 } = params;
     const hasExplicitDirector = params.rawD1 !== null && !params.invalid;
-    setTimelineSeo(params);
     updateHeaderLabels(d1, d2, hasExplicitDirector);
 
     const intro = document.getElementById('timeline-intro');
@@ -1802,7 +1804,17 @@ function renderTimeline() {
     }
 }
 if (document.getElementById('timeline-container')) {
-    setupJumpNav();
-    setupYearFilmsSheet();
-    renderTimeline();
+    const params = getUrlParams();
+    setTimelineSeo(params);
+
+    if (params.showGuide) {
+        document.getElementById('timeline-guide').hidden = false;
+    } else {
+        document.querySelectorAll('[data-timeline-view]').forEach(element => {
+            element.hidden = false;
+        });
+        setupJumpNav();
+        setupYearFilmsSheet();
+        renderTimeline(params);
+    }
 }

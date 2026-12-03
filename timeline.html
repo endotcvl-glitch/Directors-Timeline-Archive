@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.0/cdn/400.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.0/cdn/700.css">
-    <link rel="stylesheet" href="style.css?v=nakata-gradient-20261125">
+    <link rel="stylesheet" href="style.css?v=timeline-guide-20261203">
     <script type="application/ld+json" id="timeline-structured-data">
     {
         "@context": "https://schema.org",
@@ -51,7 +51,17 @@
         <div class="header-shell" data-site-header></div>
     </header>
 
-    <nav class="jump-nav">
+    <main class="timeline-guide" id="timeline-guide" hidden>
+        <section class="page-hero" aria-labelledby="timeline-guide-title">
+            <h1 id="timeline-guide-title">映画監督の作品年表</h1>
+            <p>監督を1人選ぶと作品年表を、2人選ぶと比較年表を表示できます。</p>
+            <div class="info-contact-link">
+                <a href="directors.html">映画監督から選ぶ</a>
+            </div>
+        </section>
+    </main>
+
+    <nav class="jump-nav" data-timeline-view hidden>
         <button data-jump-year="1970">70s</button>
         <button data-jump-year="1980">80s</button>
         <button data-jump-year="1990">90s</button>
@@ -60,10 +70,10 @@
         <button data-jump-year="2020">20s</button>
     </nav>
 
-    <h1 class="timeline-page-title" id="timeline-page-title">映画監督の作品年表</h1>
+    <h1 class="timeline-page-title" id="timeline-page-title" data-timeline-view hidden>映画監督の作品年表</h1>
     <p class="timeline-intro" id="timeline-intro" hidden></p>
 
-    <div class="director-labels">
+    <div class="director-labels" data-timeline-view hidden>
         <div class="label label-l">
             <div class="label-surname">クリストファー・ノーラン</div>
             <div class="label-ja">CHRISTOPHER NOLAN</div>
@@ -75,7 +85,7 @@
         </div>
     </div>
 
-    <main class="timeline-container" id="timeline-container">
+    <main class="timeline-container" id="timeline-container" data-timeline-view hidden>
         <!-- Unified timeline will be injected here -->
     </main>
 
@@ -114,7 +124,7 @@
         <p>&copy; 2026 Directors' Timeline Archive.</p>
     </footer>
 
-    <script src="main.js?v=spielberg-intro-20261128"></script>
+    <script src="main.js?v=timeline-guide-20261203"></script>
     <script src="navigation.js?v=x-icon-only-20260901"></script>
 </body>
 </html>
