@@ -1,5 +1,5 @@
 (function () {
-    const EVENTS_URL = 'data/events.json?v=aster-glass-fargeat-20261207';
+    const EVENTS_URL = 'data/events.json?v=director-events-20261209';
     const TYPE_LABELS = {
         movie_release: '公開日',
         director_birthday: '誕生日',
