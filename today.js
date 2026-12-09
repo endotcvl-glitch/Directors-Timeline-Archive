@@ -1,5 +1,5 @@
 (function () {
-    const EVENTS_URL = 'data/events.json?v=director-events-20261209';
+    const EVENTS_URL = 'data/events.json?v=fennell-okuno-barker-philippou-20261209';
     const TYPE_LABELS = {
         movie_release: '公開日',
         director_birthday: '誕生日',
