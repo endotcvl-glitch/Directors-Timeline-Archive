@@ -431,6 +431,15 @@ function formatEditorNoteFilmTitles(note) {
     return films.map(film => film.titleJa).join('／');
 }
 
+function directorCardContent(dir) {
+    const escapeText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    return `<span class="director-item-gradient" aria-hidden="true"></span>
+                    <span class="item-name-copy director-card-name-copy">
+                        <span class="director-card-name-en">${escapeText(getFeaturedComparisonName(dir))}</span>
+                        <span class="director-card-name-ja">${escapeText(dir.nameJa)}</span>
+                    </span>`;
+}
+
 function renderList({ scrollToMatch = false } = {}) {
     const container = document.getElementById('director-grid');
 
@@ -504,13 +513,7 @@ function renderList({ scrollToMatch = false } = {}) {
                     <span class="director-name-en" lang="en">${dir.nameEn}</span>
                 </span>
                 <span class="director-name-check" aria-hidden="true"></span>
-            ` : `
-                <span class="director-item-gradient" aria-hidden="true"></span>
-                <span class="item-name-copy director-card-name-copy">
-                    <span class="director-card-name-en">${getFeaturedComparisonName(dir)}</span>
-                    <span class="director-card-name-ja">${dir.nameJa}</span>
-                </span>
-            `;
+            ` : directorCardContent(dir);
             item.addEventListener('click', event => {
                 if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
                     return;
@@ -671,56 +674,60 @@ function updateUI() {
     }
 }
 
-const compareButton = document.getElementById('compare-btn');
+if (typeof document === 'undefined') {
+    module.exports = { getDirectorGroups, directorCardContent };
+} else {
+    const compareButton = document.getElementById('compare-btn');
 
-if (compareButton) {
-    compareButton.onclick = () => {
-        if (selectedDirectors.length >= 1) {
-            const d1 = selectedDirectors[0];
-            const d2 = selectedDirectors[1] || '';
-            window.location.href = `timeline.html?d1=${d1}${d2 ? `&d2=${d2}` : ''}`;
-        }
-    };
-}
+    if (compareButton) {
+        compareButton.onclick = () => {
+            if (selectedDirectors.length >= 1) {
+                const d1 = selectedDirectors[0];
+                const d2 = selectedDirectors[1] || '';
+                window.location.href = `timeline.html?d1=${d1}${d2 ? `&d2=${d2}` : ''}`;
+            }
+        };
+    }
 
-const directorSearchInput = document.getElementById('director-search');
+    const directorSearchInput = document.getElementById('director-search');
 
-if (directorSearchInput) {
-    directorSearchInput.addEventListener('input', (event) => {
-        searchQuery = event.target.value;
-        renderList({ scrollToMatch: true });
+    if (directorSearchInput) {
+        directorSearchInput.addEventListener('input', (event) => {
+            searchQuery = event.target.value;
+            renderList({ scrollToMatch: true });
+        });
+    }
+
+    const directorViewTabs = Array.from(document.querySelectorAll('[data-director-view]'));
+
+    function setDirectorView(tab) {
+        directorView = tab.dataset.directorView;
+        directorViewTabs.forEach(button => {
+            const isActive = button === tab;
+            button.setAttribute('aria-selected', String(isActive));
+            button.tabIndex = isActive ? 0 : -1;
+        });
+        renderList();
+    }
+
+    directorViewTabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => setDirectorView(tab));
+        tab.addEventListener('keydown', event => {
+            let nextIndex;
+            if (event.key === 'ArrowRight') nextIndex = (index + 1) % directorViewTabs.length;
+            else if (event.key === 'ArrowLeft') nextIndex = (index + directorViewTabs.length - 1) % directorViewTabs.length;
+            else if (event.key === 'Home') nextIndex = 0;
+            else if (event.key === 'End') nextIndex = directorViewTabs.length - 1;
+            else return;
+            event.preventDefault();
+            directorViewTabs[nextIndex].focus();
+            setDirectorView(directorViewTabs[nextIndex]);
+        });
     });
-}
 
-const directorViewTabs = Array.from(document.querySelectorAll('[data-director-view]'));
-
-function setDirectorView(tab) {
-    directorView = tab.dataset.directorView;
-    directorViewTabs.forEach(button => {
-        const isActive = button === tab;
-        button.setAttribute('aria-selected', String(isActive));
-        button.tabIndex = isActive ? 0 : -1;
-    });
+    // Initial Render
+    renderHeroTimelineMotion();
+    renderComparisonThemes();
+    renderEditorNotePreview();
     renderList();
 }
-
-directorViewTabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => setDirectorView(tab));
-    tab.addEventListener('keydown', event => {
-        let nextIndex;
-        if (event.key === 'ArrowRight') nextIndex = (index + 1) % directorViewTabs.length;
-        else if (event.key === 'ArrowLeft') nextIndex = (index + directorViewTabs.length - 1) % directorViewTabs.length;
-        else if (event.key === 'Home') nextIndex = 0;
-        else if (event.key === 'End') nextIndex = directorViewTabs.length - 1;
-        else return;
-        event.preventDefault();
-        directorViewTabs[nextIndex].focus();
-        setDirectorView(directorViewTabs[nextIndex]);
-    });
-});
-
-// Initial Render
-renderHeroTimelineMotion();
-renderComparisonThemes();
-renderEditorNotePreview();
-renderList();

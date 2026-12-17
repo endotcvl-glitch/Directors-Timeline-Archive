@@ -422,6 +422,7 @@ Editor's Notes のトップページプレビューと一覧表示は、`editor-
 3. `main.js` の `filmsData` に作品を追加する。
 4. 必要に応じて `eventsData` を追加する。
 5. 監督名の日本語表記をサイト内で統一する。
+6. 監督の追加や表記・並び順の変更後は `node scripts/generate-director-links.js` を実行し、`directors.html` の年表リンクを更新する。
 
 ### 作品を追加する場合
 
