@@ -13,7 +13,7 @@ const directorIds = [...directorsBlock[1].matchAll(/^\s*'([^']+)':\s*\{/gm)].map
 const staticUrls = [
     ['', '2026-11-30'],
     ['directors.html', '2026-10-25'],
-    ['timeline.html', '2026-10-25'],
+    ['timeline.html', '2026-12-03'],
     ['years.html', '2026-10-25'],
     ['today.html', '2026-07-07'],
     ['about.html', '2026-10-25'],
